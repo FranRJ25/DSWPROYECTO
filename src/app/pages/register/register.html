@@ -1,1 +1,287 @@
-<p>register works!</p>
+<div class="register-container">
+
+  <!-- LADO IZQUIERDO -->
+  <div class="left">
+
+    <div class="brand">
+      LlegaYa
+      <span>Perú</span>
+    </div>
+
+    <div class="promo">
+
+      <h2>Más que una app de delivery.</h2>
+
+      <h1>
+        Pide lo que quieras o impulsa las ventas de tu negocio.
+      </h1>
+
+      <p>En LlegaYa, crecemos contigo.</p>
+
+    </div>
+
+    <div class="categories">
+      <span>🍴 Restaurantes</span>
+      <span>💊 Farmacias</span>
+      <span>🛒 Bodegas</span>
+    </div>
+
+  </div>
+
+  <!-- LADO DERECHO -->
+  <div class="right">
+
+    <div class="form-box">
+
+      <h2>Crea tu cuenta</h2>
+
+      <p class="subtitle">
+        Únete a LlegaYa y recibe tus pedidos en minutos.
+      </p>
+
+      <form
+        [formGroup]="registerForm"
+        (ngSubmit)="register()"
+      >
+
+        <!-- NOMBRE -->
+        <label>Nombres y Apellidos</label>
+
+        <input
+          type="text"
+          formControlName="name"
+        >
+
+        <div class="error"
+     *ngIf="registerForm.get('name')?.touched &&
+            registerForm.get('name')?.invalid">
+
+  El nombre es obligatorio
+</div>
+
+        <!-- EMAIL -->
+        <label>Correo Electrónico</label>
+
+        <input
+          type="email"
+          formControlName="email"
+        >
+
+        <div class="error"
+     *ngIf="registerForm.get('email')?.touched &&
+            registerForm.get('email')?.invalid">
+
+  Correo inválido
+</div>
+
+        <!-- CELULAR -->
+        <label>Celular</label>
+
+        <input
+          type="text"
+          formControlName="phone"
+        >
+
+        <div class="error"
+     *ngIf="registerForm.get('phone')?.touched &&
+            registerForm.get('phone')?.invalid">
+
+  El celular es obligatorio
+</div>
+
+        <!-- PASSWORD -->
+        <label>Contraseña</label>
+
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+        >
+
+        <div class="error"
+     *ngIf="registerForm.get('password')?.touched &&
+            registerForm.get('password')?.invalid">
+
+  Contraseña inválida
+</div>
+
+        <!-- MOSTRAR -->
+        <button
+          type="button"
+          class="toggle"
+          (click)="showPassword = !showPassword"
+        >
+          {{ showPassword ? 'Ocultar' : 'Mostrar' }}
+        </button>
+
+        <!-- CONFIRM -->
+        <label>Código de Seguridad - Gmail</label>
+
+        <input
+          [type]="showConfirmPassword ? 'text' : 'password'"
+          formControlName="confirmPassword"
+        >
+
+        <div class="error"
+     *ngIf="registerForm.get('confirmPassword')?.touched &&
+            registerForm.get('confirmPassword')?.invalid">
+
+  Debes confirmar la contraseña
+</div>
+
+        <!-- CAPTCHA -->
+        <div class="captcha">
+
+          <label class="captcha-check">
+            <input type="checkbox" formControlName="captcha">
+            <div class="error"
+     *ngIf="registerForm.get('captcha')?.touched &&
+            registerForm.get('captcha')?.invalid">
+
+  Debes confirmar que no eres un robot
+</div>
+            <span>No soy un robot</span>
+          </label>
+
+          <div class="captcha-logo">
+            hCaptcha
+          </div>
+
+        </div>
+
+        <!-- TÉRMINOS -->
+        <label class="terms">
+
+  <input
+    type="checkbox"
+    formControlName="terms"
+    [checked]="termsAccepted"
+  >
+
+  <div class="error"
+     *ngIf="registerForm.get('terms')?.touched &&
+            registerForm.get('terms')?.invalid">
+
+  Debes aceptar los términos y condiciones
+
+</div>
+
+  <span>
+
+    Acepto los
+
+    <a (click)="openTerms()">
+      Términos y Políticas de privacidad
+    </a>
+
+  </span>
+
+</label>
+
+        <!-- ERROR -->
+        <div class="error" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="success" *ngIf="successMessage">
+          {{ successMessage }}
+        </div>
+
+        <!-- BOTÓN -->
+        <button
+          type="submit"
+          class="btn-register"
+        >
+          Crear Cuenta
+        </button>
+
+        <div class="login-link">
+  ¿Ya tienes cuenta?
+  <a routerLink="/">
+    Inicia sesión
+  </a>
+</div>
+
+      </form>
+
+      <!-- DIVIDER -->
+      <div class="divider">
+        o continúa con
+      </div>
+
+      <!-- SOCIALES -->
+      <div class="social">
+
+        <button>
+          <img
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg"
+            alt="Google"
+          >
+        </button>
+
+        <button>
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/0/747.png"
+            alt="Apple"
+          >
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+<!-- MODAL TÉRMINOS -->
+<div class="modal-overlay" *ngIf="showTermsModal">
+
+  <div class="modal-box">
+
+    <h2>Términos y Condiciones</h2>
+
+    <div class="modal-content">
+
+      <p>
+        Bienvenido a LlegaYa Perú.
+      </p>
+
+      <p>
+        Al registrarte aceptas utilizar la plataforma
+        de manera responsable y respetuosa.
+      </p>
+
+      <p>
+        Tus datos serán protegidos conforme a
+        nuestras políticas de privacidad.
+      </p>
+
+      <p>
+        LlegaYa no se responsabiliza por el uso
+        indebido de cuentas personales.
+      </p>
+
+      <p>
+        El usuario acepta recibir notificaciones,
+        pedidos y comunicaciones relacionadas
+        al servicio.
+      </p>
+
+      <p>
+        Gracias por confiar en nosotros.
+      </p>
+
+    </div>
+
+    <div class="modal-actions">
+
+      <button (click)="acceptTerms()">
+        Aceptar
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+</div>

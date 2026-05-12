@@ -49,7 +49,14 @@ export class Login implements OnInit {
       return;
     }
 
-    if (email === 'admin@gmail.com' && password === '1234') {
+      // 👇 USUARIO GUARDADO DESDE REGISTER
+      const savedEmail = localStorage.getItem('userEmail');
+      const savedPassword = localStorage.getItem('userPassword');
+
+      if (
+        email === savedEmail &&
+        password === savedPassword
+         ){
 
       // GUARDAR SI MARCÓ RECORDAR
       if (remember) {
